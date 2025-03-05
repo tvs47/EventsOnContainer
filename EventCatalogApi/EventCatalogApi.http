@@ -1,0 +1,6 @@
+@EventCatalogApi_HostAddress = http://localhost:5265
+
+GET {{EventCatalogApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
