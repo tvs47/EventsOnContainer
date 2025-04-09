@@ -40,7 +40,7 @@ namespace EventCatalogApi.Data
                 e.Property(c => c.Date).IsRequired();
                 e.Property(c => c.StartTime).IsRequired();
                 e.Property(c => c.EndTime).IsRequired();
-                e.Property(c => c.Price).IsRequired();
+                e.Property(c => c.Price).IsRequired().HasPrecision(10, 2);
                 e.Property(c => c.Venue).IsRequired().HasMaxLength(100);
 
                 e.HasOne(c => c.Location)

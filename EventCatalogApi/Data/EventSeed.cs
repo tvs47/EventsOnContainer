@@ -66,11 +66,11 @@ namespace EventCatalogApi.Data
                     Price = 100.00M,
                     LocationId = 1,
                     TypeId = 1,
-                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/1"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/5"
                 },
                  new Event
                 {
-                    Name = "Cirque De Soleil show, Kabooza",
+                    Name = "Cirque De Soleil show, Kooza",
                     Description = "Enjoy an evening of amazing acrobatic show",
                     Venue = "Marymoor Park",
                     Date = DateTime.Now.AddDays(30),
@@ -79,7 +79,7 @@ namespace EventCatalogApi.Data
                     Price = 60.00M,
                     LocationId = 1,
                     TypeId = 1,
-                     ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/2"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/2"
                 },
 
 
@@ -94,7 +94,7 @@ namespace EventCatalogApi.Data
                     Price = 150.00M,
                     LocationId = 2,
                     TypeId = 2,
-                     ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/3"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/8"
                 },
 
                  new Event
@@ -108,7 +108,7 @@ namespace EventCatalogApi.Data
                     Price = 50.00M,
                     LocationId = 2,
                     TypeId = 2,
-                     ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/4"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/1"
                 },
 
 
@@ -123,7 +123,7 @@ namespace EventCatalogApi.Data
                     Price = 50.00M,
                     LocationId = 3,
                     TypeId = 4,
-                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/5"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/4"
                 },
 
 
@@ -138,7 +138,7 @@ namespace EventCatalogApi.Data
                     Price = 100.00M,
                     LocationId = 3,
                     TypeId = 4,
-                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/6"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/10"
                 },
 
 
@@ -153,7 +153,7 @@ namespace EventCatalogApi.Data
                     Price = 100.00M,
                     LocationId = 4,
                     TypeId = 3,
-                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/7"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/6"
                 },
 
                   new Event
@@ -167,7 +167,7 @@ namespace EventCatalogApi.Data
                     Price = 80.00M,
                     LocationId = 4,
                     TypeId = 3,
-                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/8"
+                    ImageUrl = "http://externalcatalogbaseurltobereplaced/api/pic/3"
                 }
 
             };

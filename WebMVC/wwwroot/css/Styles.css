@@ -1,0 +1,62 @@
+﻿/* General Container Styling */
+.container {
+    padding: 40px;
+}
+
+/* Item Wrapper Styling */
+.esh-items {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping */
+    gap: 40px; /* Space between items */
+}
+
+/* Individual Event Item Styling */
+.esh-catalog-item {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    overflow: hidden;
+    height: 100%; /* Ensures equal height for all items */
+    display: flex;
+    flex-direction: column; /* Aligns content vertically */
+}
+
+    /* Event Item Hover Effect */
+    .esh-catalog-item:hover {
+        transform: translateY(-5px); /* Lift effect */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Stronger shadow on hover */
+    }
+
+    /* Event Item Content */
+    .esh-catalog-item h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .esh-catalog-item p {
+        font-size: 1rem;
+        color: #666;
+    }
+
+/* Ensure proper responsive behavior for different screen sizes */
+@media (max-width: 992px) {
+    .esh-catalog-item {
+        flex: 1 1 calc(33.33% - 20px); /* Three items per row on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .esh-catalog-item {
+        flex: 1 1 calc(50% - 20px); /* Two items per row on smaller screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .esh-catalog-item {
+        flex: 1 1 100%; /* One item per row on small screens */
+    }
+}

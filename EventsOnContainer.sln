@@ -1,13 +1,19 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35707.178 d17.12
+VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "services", "services", "{20329B27-68EA-4F36-93AD-268E848DB45B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "web", "web", "{7862E88D-B037-4069-87D0-430371A73F61}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventCatalogApi", "EventCatalogApi\EventCatalogApi.csproj", "{95851699-F4DB-4FFF-99A6-72FCF977439A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebMVC", "WebMVC\WebMVC.csproj", "{EB1DD37E-2796-4DDA-8DF1-49B699C632F7}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{C076C442-8A11-4D26-A9A6-37323C5DE9A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthApi", "AuthApi\AuthApi.csproj", "{4F82C642-B146-4214-BC7B-0F87E20AEDC2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,11 +25,25 @@ Global
 		{95851699-F4DB-4FFF-99A6-72FCF977439A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{95851699-F4DB-4FFF-99A6-72FCF977439A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{95851699-F4DB-4FFF-99A6-72FCF977439A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB1DD37E-2796-4DDA-8DF1-49B699C632F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB1DD37E-2796-4DDA-8DF1-49B699C632F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB1DD37E-2796-4DDA-8DF1-49B699C632F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB1DD37E-2796-4DDA-8DF1-49B699C632F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C076C442-8A11-4D26-A9A6-37323C5DE9A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C076C442-8A11-4D26-A9A6-37323C5DE9A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C076C442-8A11-4D26-A9A6-37323C5DE9A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C076C442-8A11-4D26-A9A6-37323C5DE9A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F82C642-B146-4214-BC7B-0F87E20AEDC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F82C642-B146-4214-BC7B-0F87E20AEDC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F82C642-B146-4214-BC7B-0F87E20AEDC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F82C642-B146-4214-BC7B-0F87E20AEDC2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{95851699-F4DB-4FFF-99A6-72FCF977439A} = {20329B27-68EA-4F36-93AD-268E848DB45B}
+		{EB1DD37E-2796-4DDA-8DF1-49B699C632F7} = {7862E88D-B037-4069-87D0-430371A73F61}
+		{4F82C642-B146-4214-BC7B-0F87E20AEDC2} = {20329B27-68EA-4F36-93AD-268E848DB45B}
 	EndGlobalSection
 EndGlobal

@@ -1,0 +1,87 @@
+﻿﻿
+@model WebMVC.ViewModels.EventIndexViewModel
+
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+    <ol class="carousel-indicators">
+        <li data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></li>
+        <li data-bs-target="#myCarousel" data-bs-slide-to="1"></li>
+        <li data-bs-target="#myCarousel" data-bs-slide-to="2"></li>
+        <li data-bs-target="#myCarousel" data-bs-slide-to="3"></li>
+    </ol>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/banner2.jpg" alt="ASP.NET" class="d-block w-100">
+            <div class="carousel-caption d-none d-md-block">
+                <p>Celebrating life, one awesome event at a time!!!</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/images/banner.jpg" alt="Visual Studio" class="d-block w-100">
+            <div class="carousel-caption d-none d-md-block">
+                <p>Explore the happening events in your city!</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/images/banner3.jpg" alt="Package Management" class="d-block w-100">
+            <div class="carousel-caption d-none d-md-block">
+                <p>Have a fun time with your friends!</p>
+            </div>
+        </div>
+    </div>
+
+    <a class="carousel-control-prev" href="#myCarousel" role="button" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#myCarousel" role="button" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </a>
+</div>
+
+<section class="esh-event-filters">
+    <div class="container">
+        <form asp-action="Index" asp-controller="Event" method="post">
+            <label class="esh-catalog-label" for="LocationFilter" data-title="location">
+                Location:
+                <select id="LocationFilter" asp-for="@Model.LocationFilterApplied" asp-items="@Model.Locations" class="esh-event-filter"></select>
+            </label>
+            <label class="esh-catalog-label" for="TypesFilter" data-title="type">
+                Type:
+                <select id="TypesFilter" asp-for="@Model.TypesFilterApplied" asp-items="@Model.Types" class="esh-event-filter"></select>
+            </label>
+            <!-- Filter Button -->
+            <button type="submit" class="esh-catalog-send">
+                Filter <img src="~/images/arrow-right.svg" alt="Filter" />
+            </button>
+            @* <input class="esh-catalog-send" type="image" src="~/images/arrow-right.svg" /> *@
+        </form>
+    </div>
+</section>
+
+<div class="container">
+    @if (Model.Items.Any())  
+    {
+        <!-- Render Pagination -->
+        @await Html.PartialAsync("_pagination", Model.PaginationInfo)
+
+        <div class="esh-items row">
+            @foreach (var item in Model.Items)
+            {
+                <div class="esh-catalog-item col-md-4">
+                    @Html.Partial("_EventItem", item)
+                </div>
+            }
+        </div>
+
+        <!-- Render Pagination again -->
+        @await Html.PartialAsync("_pagination", Model.PaginationInfo)
+    }
+    else
+    {
+        <div class="esh-items row">
+            THERE ARE NO RESULTS THAT MATCH YOUR SEARCH
+        </div>
+    }
+</div>
+
