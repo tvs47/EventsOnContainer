@@ -20,8 +20,59 @@ services:
       - frontend
       - backend
     depends_on:
-      - mssqlserver   
+      - mssqlserver
 
+  cart:
+    image: events/cartapi
+    build:
+      context: ./CartAPI
+      dockerfile: Dockerfile
+    environment:
+      ConnectionString: basket.data
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 80
+      JWT__Secret: "your_net_net_net_new_base64_encoded_key"
+      JWT__Issuer: "auth-api"
+      JWT__Audience: "auth-client"
+    ports:
+      - "7020:80"
+    container_name: eventscartapi
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - tokenserver
+      - basket.data
+      - rabbitmq
+
+  order:
+    image: events/orderapi
+    build:
+      context: ./OrderAPI
+      dockerfile: Dockerfile
+    logging:
+      driver: "json-file"
+      options: {
+        max-size: "200k",
+        max-file: "10"
+      }
+    environment:
+      ConnectionString: "Data Source=ordersqlserver;Initial Catalog=OrderDb;User Id=sa;Password=OrderApi123!;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;"
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 80
+      JWT__Secret: "your_net_net_net_new_base64_encoded_key"
+      JWT__Issuer: "auth-api"
+      JWT__Audience: "auth-client"
+    ports:
+      - "7030:80"
+    container_name: eventsorderapi
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - tokenserver
+      - ordersqlserver
+      - rabbitmq
 
   tokenserver:
     image: events/authapi
@@ -49,9 +100,19 @@ services:
      build:
       context: ./WebMVC
       dockerfile: Dockerfile
+     logging:
+        driver: "json-file"
+        options: {
+            max-size: "200k",
+            max-file: "10"
+        }
      environment:
       CatalogUrl: http://eventcatalog
       IdentityUrl: http://tokenserver
+      CartUrl: http://cart
+      OrderUrl: http://order
+      StripePublicKey: pk_test_51RK43nFJGTq7UolKZ9eAtBcOI2EHS8RMKcPqrrzdWkiavHHIzFEAdXG4naaq979aKx6VLLdtORHkyCnBM9aVi7hw00SUcZM2Eo
+      StripePrivateKey: sk_test_51RK43nFJGTq7UolKNIwZfzyMnrxS2ioIIlyz50bZTrlUsiQ3pzf2TioVY71Kn6PBdkOyYK9hXAogYXcvFcmIw7ZB00GYMiLEQW
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_HTTP_PORTS: 80
      ports:
@@ -61,6 +122,9 @@ services:
        - frontend
      depends_on:
        - eventcatalog
+       - tokenserver
+       - cart
+       - order
 
 
   mssqlserver:
@@ -84,3 +148,34 @@ services:
     container_name: EventsTokensqlserver
     networks:
       - backend
+
+  ordersqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: OrderApi123!
+    ports:
+      - "1450:1433"
+    container_name: EventsOrdersqlserver
+    networks:
+      - backend
+
+  basket.data:
+    image: redis
+    ports:
+      - "7050:6379"
+    container_name: basketdata
+    networks:
+      - backend
+
+  rabbitmq:
+    image: rabbitmq:3
+    container_name: rabbitmq
+    hostname: eventsrabbitmq
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+      - "5671:5671"
+    networks:
+      - backend
+       

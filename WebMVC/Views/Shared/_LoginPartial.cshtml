@@ -24,28 +24,31 @@
 }
 else
 {
-    <section class="col-lg-4 col-md-5 col-xs-12">
-        <div class="esh-identity">
-            <form asp-area="" asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm" class="navbar-right">
-                <section class="esh-identity-section">
-                    <div class="esh-identity-name">@User.Identity.Name</div>
-                    <img class="esh-identity-image" src="~/images/arrow-down.png">
-                </section>
+    <div class="row align-items-center justify-content-between">
+        <!-- Logout Section - Left -->
+        <div class="col-auto">
+            <div class="esh-identity">
+                <form asp-area="" asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm" class="navbar-right">
+                    <section class="esh-identity-section">
+                        <div class="esh-identity-name">@User.Identity.Name</div>
+                        <img class="esh-identity-image" src="~/images/arrow-down.png" />
+                    </section>
 
-                <section class="esh-identity-drop">
-                    <a class="esh-identity-item"
-                       href="javascript:document.getElementById('logoutForm').submit()">
+                    <section class="esh-identity-drop">
+                        <a class="esh-identity-item"
+                           href="javascript:document.getElementById('logoutForm').submit()">
 
-                        <div class="esh-identity-name esh-identity-name--upper">Log Out</div>
-                        <img class="esh-identity-image" src="~/images/logout.png">
-                    </a>
-                </section>
-            </form>
+                            <div class="esh-identity-name esh-identity-name--upper">LogOut</div>
+                            <img class="esh-identity-image" src="~/images/logout.png" />
+                        </a>
+                    </section>
+                </form>
+            </div>
         </div>
-    </section>
 
-    @* <section class="col-lg-1 col-xs-12">
-        @await Component.InvokeAsync("Cart", new { user = UserManager.Get(User) })
-    </section> *@
-
+        <!-- Cart Section - Right -->
+        <div class="col-auto">
+            @await Component.InvokeAsync("Cart", new { user = UserManager.Get(User) })
+        </div>
+    </div>
 }

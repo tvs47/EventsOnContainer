@@ -1,0 +1,75 @@
+﻿@model WebMVC.Models.CartModels.Cart
+
+@{
+    ViewData["Title"] = "My Cart";
+}
+
+<div class="container">
+    @if (TempData.ContainsKey("BasketInoperativeMsg"))
+    {
+        <br />
+        <div class="alert alert-warning" role="alert">
+            &nbsp;@TempData["BasketInoperativeMsg"]
+        </div>
+    }
+    else
+    {
+        <form asp-action="UpdateCart" method="post">
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th scope="col">Image</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        var item = Model.Items[i];
+                        <tr>
+                            <td>
+                                <img src="@item.PictureUrl" alt="@item.ProductName" style="width: 60px;" />
+                            </td>
+                            <td>@item.ProductName</td>
+                            <td>$@item.UnitPrice.ToString("N2")</td>
+                            <td>
+                                <input type="hidden" name="quantities[@i].Key" value="@item.Id" />
+                                <input type="number" class="form-control" name="quantities[@i].Value" value="@item.Quantity" min="1" />
+                            </td>
+                            <td>$@Math.Round(item.Quantity * item.UnitPrice, 2).ToString("N2")</td>
+                        </tr>
+
+                        @if (item.OldUnitPrice != 0)
+                        {
+                            <tr>
+                                <td colspan="5">
+                                    <div class="alert alert-warning mb-0">
+                                        Note: Price changed. Old price was $@item.OldUnitPrice.ToString("N2")
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="text-right"><strong>Total</strong></td>
+                        <td><strong>$@Model.Total().ToString("N2")</strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                        <td>
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </td>
+                        <td>
+                            <input type="submit" name="action" value="Checkout" class="btn btn-success" />
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </form>
+    }
+</div>
